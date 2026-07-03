@@ -1,6 +1,6 @@
 // FlowFund Service Worker
 // Bump CACHE_VER when you deploy a new version of the app
-const CACHE_VER = 'flowfund-v3';
+const CACHE_VER = 'flowfund-v4';
 const ASSETS = ['./', './index.html'];
 
 // ── Install: cache the app shell ──────────────────────────

@@ -1506,11 +1506,10 @@ function renderPie() {
   const ytdBtn = document.getElementById('pie-tab-ytd');
   if (ytdBtn) ytdBtn.textContent = yearLabel;
 
-  // Fixed spending items (not savings) per month
+  // Fixed spending items auto-added to chart (not logged as manual expenses)
+  // Phone & Gym excluded — user logs these manually as expenses to avoid double-count
   const FIXED = [
     {cat:'_rent',    label:'Rent',      color:'#60A5FA', e:'🏠', amt:cfg.rent},
-    {cat:'_phone',   label:'Phone',     color:'#A78BFA', e:'📱', amt:cfg.phone},
-    {cat:'_gym',     label:'Gym',       color:'#34D399', e:'💪', amt:cfg.gym},
     {cat:'_carloan', label:'Car Loan',  color:'#F87171', e:'🚗', amt:cfg.carLoan},
   ];
 
@@ -2320,4 +2319,4 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 </body>
 </html>
-                                                                                                                                                                                                                                                                                                                                                                                             
+                                                                                                                                                                                                                                                                                                                                                                                                                                            
