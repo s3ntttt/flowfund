@@ -2290,15 +2290,11 @@ function registerSW() {
 }
 
 function showUpdateBanner() {
-  // Reuse toast but make it tappable
-  const t = document.getElementById('toast') || document.createElement('div');
-  t.id = 'sw-update-toast';
-  t.style.cssText = `position:fixed;bottom:calc(var(--nav) + var(--sb) + 16px);left:50%;transform:translateX(-50%);
-    background:var(--mint);color:#000;font-size:13px;font-weight:700;border-radius:100px;
-    padding:11px 20px;z-index:400;cursor:pointer;white-space:nowrap;box-shadow:0 4px 20px var(--mglow)`;
-  t.textContent = '✨ New version available — tap to update';
-  t.onclick = () => { window.location.reload(); };
-  document.body.appendChild(t);
+  // Auto-reload — no banner needed, just silently update when app is next opened
+  // Only reload if no user interaction is in progress
+  if (!document.hidden) {
+    setTimeout(() => window.location.reload(), 1500);
+  }
 }
 
 // ─────────────────────────────────────────
@@ -2324,3 +2320,4 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script>
 </body>
 </html>
+                                                                                                                                                                                                                                                                                                                                                                                             
